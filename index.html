@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2c6a5c">
+<link rel="icon" href="icon-192.png">
+</head><body>
+<title>I Ching Oracle</title>
+<meta name="claude:search" content="A divination app for the I Ching, the Chinese Book of Changes. Toss coins, enter lines cast on paper or elsewhere, or try shaking a phone, then read the hexagram with an animated picture of its upper and lower trigram, its changing lines and the hexagram it turns into. Includes a how-to-read guide and a searchable private journal with dates and keywords that saves as a text file. Also called yijing oracle or hexagram caster.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@500;700&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+<div class="wrap">
+<header>
+<div class="brand">
+<h1>I Ching Oracle</h1>
+<span class="han" aria-hidden="true">易經</span>
+</div>
+<a class="navlink" id="navlink" href="#about">How to read</a>
+</header>
+<div id="viewMain" class="view">
+<section class="panel" id="castPanel">
+<label class="label" for="q">Your question (optional)</label>
+<textarea id="q" placeholder="Hold a question in mind, or write it here. It is saved with the reading."></textarea>
+<div class="tabs" role="group" aria-label="How to cast">
+<button type="button" id="tabToss" aria-pressed="true">Toss</button>
+<button type="button" id="tabEnter" aria-pressed="false">Enter lines</button>
+<button type="button" id="tabShake" aria-pressed="false">Shake</button>
+</div>
+<div class="cast">
+<div class="stack" id="stack" aria-label="Lines cast so far"></div>
+<div class="controls" id="controls"></div>
+</div>
+<p class="msg" id="msg" role="status"></p>
+</section>
+<section id="result" hidden></section>
+<section class="panel" id="journal">
+<div class="label">Journal</div>
+<div id="jsearchwrap" hidden>
+<label class="label" for="jsearch" style="display:none">Search the journal</label>
+<input type="text" id="jsearch" placeholder="Search keywords, questions and notes">
+</div>
+<ul id="jlist"></ul>
+<button type="button" class="btn ghost" id="jexport" hidden>Save journal as text file</button>
+<p class="note" id="jmsg" role="status"></p>
+<p class="note" id="jnote">Readings you save appear here with your keyword and note. They stay in this browser only.</p>
+</section>
+</div>
+<div id="viewAbout" class="view about" hidden>
+<h2>How to read your cast</h2>
+<p>The I Ching, or Book of Changes, is a Chinese text about 3,000 years old. People use it as a book of wisdom and as a way to think a situation through. It does not predict. It gives you images and a direction of change to reflect on.</p>
+<div class="steps">
+<div class="step"><span class="label">Present</span><b>The first hexagram</b><p>Where things stand now, and the energy in the situation as it is.</p></div>
+<div class="step"><span class="label">Next step</span><b>The changing lines</b><p>Where the situation is moving. They mark the hinge the change turns on.</p></div>
+<div class="step"><span class="label">Coming state</span><b>The second hexagram</b><p>Where things head if the change runs its course.</p></div>
+</div>
+<h2>How a cast works</h2>
+<p>Each line comes from three coins. Heads counts 3 and tails counts 2, so a toss adds up to 6, 7, 8 or 9. A 7 is a steady solid line (yang). An 8 is a steady broken line (yin). A 9 is a solid line at its limit, marked ○, and a 6 is a broken line at its limit, marked ×. Those last two are the changing lines. Six tosses build the hexagram from the bottom line up.</p>
+<h2>Reading the three parts</h2>
+<p><b>The first hexagram</b> is the present. Read its summary as a description of the situation you are in.</p>
+<p><b>The changing lines</b> are the next step, the coming change. Each line notes which position is moving: the beginning, the inner place, the threshold, the outer world, the place of influence or the extreme. That tells you where to pay attention.</p>
+<p><b>The second hexagram</b> is made by flipping every changing line. It shows the future state the situation is turning toward. If you have no changing lines, nothing is in motion and the first hexagram stands alone.</p>
+<p>Every hexagram is also two trigrams stacked. The lower one is the inner or earlier side of the matter and the upper one is the outer or later side. The picture at the top of your reading shows the upper one above and the lower one below.</p>
+<h2>Entering lines</h2>
+<p>If you cast on paper or somewhere else, open Enter lines and add your six lines from the bottom up. Choose solid or broken, and mark it changing if it was a 9 or a 6.</p>
+<h2>The journal</h2>
+<p>After a cast, add a keyword for what is on your mind, such as a person, a decision or a mood, and an optional note. Each reading is dated when you save it, or with the date you pick if you cast earlier. You can search by keyword and save the whole journal as a text file. Readings stay on this device and are not sent anywhere or synced. Clearing the app or browser data deletes them, so keep a text copy.</p>
+<h2>Footnotes</h2>
+<p class="note">The readings are short summaries written for this app, inspired by the traditional Judgments and Images. They are not a translation. For the classical text, read James Legge's 1882 translation, which is in the public domain, or the Wilhelm and Baynes edition.</p>
+<p class="note">The line notes describe each position in general. They are not the classical text of each line.</p>
+<p class="note">The scenes show the upper and lower trigram of your hexagram: Heaven, Thunder, Water, Mountain, Earth, Wind, Fire and Lake. Hexagram 28 gets its own picture of a beam bending under a load.</p>
+<p class="note">Use this for reflection. It is not a substitute for medical, legal or financial advice.</p>
+<a class="btn ghost" href="#cast" style="text-decoration:none">Back to the oracle</a>
+</div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
+</body></html>
